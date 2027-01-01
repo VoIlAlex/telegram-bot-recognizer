@@ -2,11 +2,12 @@
 
 ## Installation
 
-First of all install python 3.x with pip.
+First of all install [uv](https://docs.astral.sh/uv/). It also installs the right version of Python.
 
 #### Auto-installation
 
 ```
+uv sync
 sh install.sh
 ```
 
@@ -15,7 +16,7 @@ sh install.sh
 1. Install python dependencies:
 
 ```
-pip3 install -r requirements.txt
+uv sync
 ```
 
 2. To run this bot you should download weights and configuration file at [darknet](https://pjreddie.com/darknet/yolo/).
@@ -31,11 +32,18 @@ before the start:
 ```
 cp .env.example .env
 set -a; . ./.env; set +a
-python3 run_bot.py
+uv run python run_bot.py
 ```
 
 If you don't want to save images sent to server:
 
 ```
-python3 run_bot.py --delete
+uv run python run_bot.py --delete
+```
+
+## Development
+
+```
+uv run ruff check .
+uv run pytest
 ```

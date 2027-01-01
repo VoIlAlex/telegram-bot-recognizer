@@ -9,3 +9,5 @@ yolov3.weights
 .env.*
 !.env.example
 venv/
+.venv/
+.ruff_cache/

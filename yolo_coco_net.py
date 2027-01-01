@@ -1,7 +1,8 @@
+import collections as colls
 import os
+
 import cv2
 import numpy as np
-import collections as colls
 
 
 class YoloCocoNet:
@@ -117,7 +118,6 @@ class YoloCocoNet:
             color = [int(c)
                      for c in self.label_colors[detected_object.class_id]]
             cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
-            text = "{}: {:.4f}".format(
-                self.labels[detected_object.class_id], detected_object.confidence)
+            text = f"{self.labels[detected_object.class_id]}: {detected_object.confidence:.4f}"
             cv2.putText(frame, text, (x, y - 5),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
