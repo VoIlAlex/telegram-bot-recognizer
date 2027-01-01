@@ -1,38 +1,47 @@
 # telegram-bot-recognizer
 
+A Telegram bot that names the objects in a photo with YOLOv3.
+
 ## Installation
 
-First of all install python 3.x with pip.
-
-#### Auto-installation
+Install [uv](https://docs.astral.sh/uv/) and [Task](https://taskfile.dev/), then:
 
 ```
-sh install.sh
+task install
+task env
 ```
 
-#### Manual installation
-
-1. Install python dependencies:
-
-```
-pip3 install -r requirements.txt
-```
-
-2. To run this bot you should download weights and configuration file at [darknet](https://pjreddie.com/darknet/yolo/).
-
-Place this file as `data/yolov3.cfg` - [configuration file](https://github.com/pjreddie/darknet/blob/master/cfg/yolov3-spp.cfg)
-Place this file as `data/yolov3.weights` - [weights file](https://pjreddie.com/media/files/yolov3-spp.weights)
+`task install` also installs the right version of Python and downloads the
+[YOLOv3-SPP model](https://pjreddie.com/darknet/yolo/) into `data/`.
+`task env` creates `.env`. Put the token of the bot, from [@BotFather](https://t.me/BotFather), into `TG_TOKEN`.
 
 ## Running
 
-To start the bot run the following command.
-
 ```
-python3 run_bot.py
+task dev
 ```
 
 If you don't want to save images sent to server:
 
 ```
-python3 run_bot.py --delete
+task dev -- --delete
 ```
+
+## Running in Docker
+
+```
+task up
+task logs
+task down
+```
+
+The image contains the model. Photos are kept in the volume `images`.
+
+## Development
+
+```
+task lint
+task test
+```
+
+`task --list` shows all tasks.

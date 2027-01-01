@@ -1,7 +1,8 @@
+import collections as colls
 import os
+
 import cv2
 import numpy as np
-import collections as colls
 
 
 class YoloCocoNet:
@@ -28,6 +29,8 @@ class YoloCocoNet:
             0, 255, size=(len(self.labels), 3), dtype="uint8")
 
         self.net = cv2.dnn.readNetFromDarknet(path_to_config, path_to_weights)
+        # The Winograd convolution of OpenCV 4.14 takes more than 1.5 GB for this model, without it 0.6 GB are enough.
+        self.net.enableWinograd(False)
 
         layer_names = self.net.getLayerNames()
         print(layer_names)
@@ -117,7 +120,6 @@ class YoloCocoNet:
             color = [int(c)
                      for c in self.label_colors[detected_object.class_id]]
             cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
-            text = "{}: {:.4f}".format(
-                self.labels[detected_object.class_id], detected_object.confidence)
+            text = f"{self.labels[detected_object.class_id]}: {detected_object.confidence:.4f}"
             cv2.putText(frame, text, (x, y - 5),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)

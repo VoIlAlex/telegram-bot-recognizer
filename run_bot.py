@@ -1,12 +1,17 @@
-import telebot
-import os
-import cv2
-from yolo_coco_net import YoloCocoNet
 import argparse
+import os
 import random
+import sys
 
+import cv2
+import telebot
+
+from yolo_coco_net import YoloCocoNet
 
 TOKEN = os.getenv("TG_TOKEN")
+if not TOKEN:
+    sys.exit("TG_TOKEN is not set. Get a token from @BotFather and put it in .env (see .env.example).")
+
 bot = telebot.TeleBot(TOKEN)
 net = YoloCocoNet('data')
 
@@ -68,7 +73,7 @@ class ReplyCompositor:
         assert 0.0 <= confidence <= 1.0
         confidence_level = (100 - confidence * 100) // 10 + 1
         appropriate_templates = getattr(
-            self, 'reply_level_{}'.format(int(confidence_level)))
+            self, f'reply_level_{int(confidence_level)}')
         template = random.choice(appropriate_templates)
         # choose a article
         article = 'an' if class_name[0] in 'aeiou' else 'a'
@@ -154,7 +159,7 @@ def reply_to_image(message: telebot.types.Message):
 
     # Directory with images
     # from the user.
-    dir_name = 'images/{}'.format(user_id)
+    dir_name = f'images/{user_id}'
     if not os.path.exists(dir_name):
         os.makedirs(dir_name)
 
@@ -172,7 +177,7 @@ def reply_to_image(message: telebot.types.Message):
     try:
         if args.delete:
             os.remove(file_path)
-    except:
+    except Exception:
         pass
 
 
@@ -188,5 +193,5 @@ def reply_to_start(message: telebot.types.Message):
 if __name__ == "__main__":
     try:
         bot.remove_webhook()
-    except: ...
+    except Exception: ...
     bot.polling()

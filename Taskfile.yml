@@ -1,0 +1,74 @@
+version: "3"
+
+dotenv: [".env"]
+
+vars:
+  # The same files and checksums as in the Dockerfile
+  WEIGHTS_URL: https://pjreddie.com/media/files/yolov3-spp.weights
+  WEIGHTS_SHA256: 87a1e8c85c763316f34e428f2295e1db9ed4abcec59dd9544f8052f50de327b4
+  CFG_URL: https://raw.githubusercontent.com/pjreddie/darknet/f6afaabcdf85f77e7aff2ec55c020c0e297c77f9/cfg/yolov3-spp.cfg
+  CFG_SHA256: 7a4ec2d7427340fb12059f2b0ef76d6fcfcac132cc287cbbf0be5e3abaa856fd
+
+tasks:
+  default:
+    desc: List the tasks
+    silent: true
+    cmd: task --list
+
+  env:
+    desc: Create .env from the example
+    status:
+      - test -f .env
+    cmds:
+      - cp .env.example .env
+      - echo "Created .env. Put the token of the bot into TG_TOKEN."
+
+  install:
+    desc: Install the dependencies and download the model
+    cmds:
+      - uv sync --locked
+      - task: model
+
+  model:
+    desc: Download the YOLOv3-SPP model (252 MB) into data/
+    status:
+      - echo "{{.WEIGHTS_SHA256}}  data/yolov3.weights" | shasum -a 256 -c -
+      - echo "{{.CFG_SHA256}}  data/yolov3.cfg" | shasum -a 256 -c -
+    cmds:
+      - curl -fL -o data/yolov3.cfg {{.CFG_URL}}
+      - echo "{{.CFG_SHA256}}  data/yolov3.cfg" | shasum -a 256 -c -
+      - curl -fL -o data/yolov3.weights {{.WEIGHTS_URL}}
+      - echo "{{.WEIGHTS_SHA256}}  data/yolov3.weights" | shasum -a 256 -c -
+
+  dev:
+    desc: "Run the bot on this machine: task dev -- --delete does not keep the photos"
+    deps: [model]
+    cmd: uv run python run_bot.py {{.CLI_ARGS}}
+
+  test:
+    desc: Run the tests
+    cmd: uv run pytest {{.CLI_ARGS}}
+
+  lint:
+    desc: Check the code with ruff
+    cmd: uv run ruff check .
+
+  fmt:
+    desc: Sort the imports and apply the automatic fixes of ruff
+    cmd: uv run ruff check --fix .
+
+  build:
+    desc: Build the Docker image
+    cmd: docker compose build
+
+  up:
+    desc: Build and start the bot in Docker
+    cmd: docker compose up -d --build
+
+  down:
+    desc: Stop the bot in Docker and keep the photos
+    cmd: docker compose down
+
+  logs:
+    desc: Follow the logs of the bot in Docker
+    cmd: docker compose logs -f --tail 100

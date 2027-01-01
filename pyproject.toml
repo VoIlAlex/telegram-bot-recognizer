@@ -1,0 +1,30 @@
+[project]
+name = "telegram-bot-recognizer"
+version = "0.1.0"
+description = "Telegram bot that names the objects in a photo with YOLOv3"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "numpy>=2.6,<3",
+    # OpenCV 5 cannot read Darknet models any more (no cv2.dnn.readNetFromDarknet)
+    "opencv-python-headless>=4.14,<5",
+    "pytelegrambotapi>=4.38,<5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
