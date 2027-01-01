@@ -1,14 +1,15 @@
-version: '3.8'
-
 services:
+  # Asks Telegram for updates itself (long polling), so it has no port. It has no healthcheck for the same reason:
+  # when polling fails, the process ends and the restart policy starts it again.
   telegram_bot_recognizer:
-    container_name: telegram-bot-recognizer
-    build:
-      context: .
-      dockerfile: Dockerfile
-    env_file:
-      - ./.env
-    command: [
-      "python3", "run_bot.py"
-    ]
+    image: ${RECOGNIZER_IMAGE:-telegram-bot-recognizer:local}
+    build: .
+    restart: unless-stopped
+    environment:
+      TG_TOKEN: ${TG_TOKEN:?set it in .env}
+    volumes:
+      - images:/app/images
 
+volumes:
+  # The photos that users sent, in one folder per user
+  images:

@@ -41,6 +41,16 @@ If you don't want to save images sent to server:
 uv run python run_bot.py --delete
 ```
 
+## Running in Docker
+
+Put the token in `.env` and run:
+
+```
+docker compose up -d --build
+```
+
+The image contains the model. Photos are kept in the volume `images`.
+
 ## Development
 
 ```
