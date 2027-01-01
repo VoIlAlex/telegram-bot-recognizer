@@ -29,6 +29,8 @@ class YoloCocoNet:
             0, 255, size=(len(self.labels), 3), dtype="uint8")
 
         self.net = cv2.dnn.readNetFromDarknet(path_to_config, path_to_weights)
+        # The Winograd convolution of OpenCV 4.14 takes more than 1.5 GB for this model, without it 0.6 GB are enough.
+        self.net.enableWinograd(False)
 
         layer_names = self.net.getLayerNames()
         print(layer_names)
