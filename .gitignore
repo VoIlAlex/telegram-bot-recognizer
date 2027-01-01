@@ -6,4 +6,6 @@ __pycache__/
 yolov3.cfg
 yolov3.weights
 .env
+.env.*
+!.env.example
 venv/

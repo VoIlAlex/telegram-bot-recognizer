@@ -25,9 +25,12 @@ Place this file as `data/yolov3.weights` - [weights file](https://pjreddie.com/m
 
 ## Running
 
-To start the bot run the following command.
+The bot reads its token from the environment variable `TG_TOKEN`. Copy `.env.example` to `.env`, fill it in, and load it
+before the start:
 
 ```
+cp .env.example .env
+set -a; . ./.env; set +a
 python3 run_bot.py
 ```
 

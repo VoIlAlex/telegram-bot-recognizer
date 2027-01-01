@@ -4,9 +4,13 @@ import cv2
 from yolo_coco_net import YoloCocoNet
 import argparse
 import random
+import sys
 
 
 TOKEN = os.getenv("TG_TOKEN")
+if not TOKEN:
+    sys.exit("TG_TOKEN is not set. Get a token from @BotFather and put it in .env (see .env.example).")
+
 bot = telebot.TeleBot(TOKEN)
 net = YoloCocoNet('data')
 
